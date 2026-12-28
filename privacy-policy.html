@@ -7,23 +7,23 @@
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #f4f5f8;
-      --card: #ffffff;
-      --border: #e5e7eb;
-      --text: #1c1c1e;
-      --muted: #6e6e73;
-      --accent: #007aff;
-      --accent-soft: #e5f1ff;
+      --bg: #ffffff;
+      --card: #f7f7f7;
+      --border: #e0e0e0;
+      --text: #1a1a1a;
+      --muted: #545454;
+      --accent: #007a4d;
+      --accent-soft: #e6f7f0;
     }
     @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #000000;
-        --card: #1c1c1e;
-        --border: #2c2c2e;
-        --text: #f2f2f7;
-        --muted: #98989d;
-        --accent: #0a84ff;
-        --accent-soft: #0a2a4a;
+        --bg: #0e1111;
+        --card: #181c1c;
+        --border: #2b3131;
+        --text: #f4f6f6;
+        --muted: #a0a8a8;
+        --accent: #34e0a1;
+        --accent-soft: #0b3526;
       }
     }
     * { box-sizing: border-box; }
@@ -32,17 +32,14 @@
       padding: 24px 16px 48px;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.6;
     }
-    .container {
-      max-width: 760px;
-      margin: 0 auto;
-    }
+    .container { max-width: 760px; margin: 0 auto; }
     .hero {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 24px;
       margin-bottom: 18px;
     }
@@ -53,30 +50,31 @@
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 10px;
     }
-    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
-    h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.01em; }
-    h3 { margin: 16px 0 6px; font-size: 15px; }
+    h1 { margin: 0 0 6px; font-size: 28px; font-weight: 800; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 10px; font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+    h3 { margin: 16px 0 6px; font-size: 15px; font-weight: 700; }
     p, li { font-size: 14px; color: var(--text); }
     .muted { color: var(--muted); font-size: 13px; margin: 0; }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 18px;
       padding: 22px 24px;
       margin-bottom: 18px;
     }
     ul { padding-left: 20px; margin: 8px 0 0; }
     li { margin-bottom: 6px; }
-    a { color: var(--accent); text-decoration: none; }
+    a { color: var(--accent); text-decoration: none; font-weight: 600; }
     a:hover { text-decoration: underline; }
     code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 12.5px;
       background: var(--bg);
-      padding: 2px 6px;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
       border-radius: 6px;
     }
   </style>
@@ -84,7 +82,7 @@
 <body>
   <main class="container">
     <section class="hero">
-      <span class="badge">TunisTable · tn.tunistable.app</span>
+      <span class="badge">TunisTable v2.4.0 · tn.tunistable.app</span>
       <h1>Politique de confidentialité</h1>
       <p class="muted">Dernière mise à jour : 28 décembre 2026 · Privacy Policy (English below)</p>
     </section>
@@ -111,9 +109,9 @@
 
       <h3>3. Connexions réseau et services tiers (HTTPS)</h3>
       <ul>
-        <li><strong>Photos intégrées &amp; Wikimedia Commons</strong> (<code>commons.wikimedia.org</code> / <code>upload.wikimedia.org</code>) : les fiches de base embarquent des photos sous licences libres Creative Commons (avec crédit affiché). Lors d'une synchronisation OpenStreetMap, des photos supplémentaires peuvent être chargées depuis Wikimedia Commons via HTTPS.</li>
+        <li><strong>Catalogue sans photos tierces préembarquées</strong> : depuis la version 2.4.0, aucune image externe générique n'est embarquée dans le catalogue de base. Des espaces réservés locaux sont affichés en attendant les photos exactes fournies par l'éditeur ou issues des sources optionnelles ci-dessous.</li>
         <li><strong>Cartographie OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>) : utilisée uniquement pour afficher les tuiles de la carte de Tunisie dans l'onglet Carte.</li>
-        <li><strong>OpenStreetMap Overpass API</strong> (<code>overpass-api.de</code>) : interrogée à la demande pour découvrir des restaurants ou maisons d'hôtes. Seules les coordonnées géographiques génériques de la région tunisienne choisie sont transmises.</li>
+        <li><strong>OpenStreetMap Overpass API</strong> (<code>overpass-api.de</code>) : interrogée à la demande pour découvrir des restaurants ou maisons d'hôtes et, lorsque disponible, leurs liens photo publics (<code>image</code> / <code>wikimedia_commons</code> via HTTPS). Seules les coordonnées géographiques génériques de la région tunisienne choisie sont transmises.</li>
         <li><strong>Google Places API (New)</strong> (<code>places.googleapis.com</code>) : désactivée par défaut. Elle n'est contactée (fiches et photos officielles Google Places) que si vous configurez votre propre clé API dans les paramètres des sources.</li>
       </ul>
 
@@ -152,9 +150,9 @@
 
       <h3>3. Network Connections &amp; Third-Party Services (HTTPS)</h3>
       <ul>
-        <li><strong>Bundled Photos &amp; Wikimedia Commons</strong> (<code>commons.wikimedia.org</code> / <code>upload.wikimedia.org</code>): starter entries bundle Creative Commons licensed photos locally (with attribution displayed). On OpenStreetMap sync, additional photos may be fetched from Wikimedia Commons over HTTPS.</li>
+        <li><strong>No bundled third-party photos</strong>: starting with v2.4.0, no generic external images are bundled with the starter catalog. Clean local placeholders are shown until exact venue photos are added or optional sync sources below return photos.</li>
         <li><strong>OpenStreetMap Tiles</strong> (<code>tile.openstreetmap.org</code>): used solely to render map tiles for Tunisia inside the Map tab.</li>
-        <li><strong>OpenStreetMap Overpass API</strong> (<code>overpass-api.de</code>): queried only on user request to fetch public restaurants or guesthouses. Only generic bounding coordinates for the chosen Tunisian region are sent.</li>
+        <li><strong>OpenStreetMap Overpass API</strong> (<code>overpass-api.de</code>): queried only on user request to fetch public restaurants or guesthouses and any public photo tags (<code>image</code> / <code>wikimedia_commons</code> over HTTPS). Only generic bounding coordinates for the chosen Tunisian region are sent.</li>
         <li><strong>Google Places API (New)</strong> (<code>places.googleapis.com</code>): disabled by default and contacted (including official Google Places Photos) only if you provide your own API key in source settings.</li>
       </ul>
 
