@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TunisTable — Restaurants &amp; Maisons d'hôtes en Tunisie</title>
+  <meta name="description" content="Comparez les meilleurs restaurants et maisons d'hôtes dans les 8 régions de Tunisie : budgets en TND, notes détaillées, carte interactive et favoris hors-ligne." />
+  <link rel="icon" type="image/png" href="./assets/play_icon_512x512.png" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f5f8;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #1c1c1e;
+      --muted: #6e6e73;
+      --primary: #007aff;
+      --teal: #0fa3b1;
+      --plum: #7c3aed;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --border: #2c2c2e;
+        --text: #f2f2f7;
+        --muted: #98989d;
+        --primary: #0a84ff;
+        --teal: #2dd4bf;
+        --plum: #a78bfa;
+        --gold: #fbbf24;
+        --emerald: #34d399;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px 16px 56px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+    }
+    .container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      overflow: hidden;
+    }
+    .banner { width: 100%; height: auto; display: block; aspect-ratio: 1024 / 500; object-fit: cover; }
+    .hero-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .brand img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 6px 18px rgba(0,0,0,0.14); flex-shrink: 0; }
+    h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+    .subtitle { margin: 3px 0 0; color: var(--muted); font-size: 14px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      background: var(--bg);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+    }
+    h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -0.01em; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .feature {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .feature h3 { margin: 0 0 4px; font-size: 15px; }
+    .feature p { margin: 0; font-size: 13px; color: var(--muted); }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .shots figure { margin: 0; }
+    .shots img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 22px -12px rgba(0,0,0,0.22);
+    }
+    .shots figcaption { margin-top: 8px; text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .regions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+    }
+    footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <img class="banner" src="./assets/play_feature_graphic_1024x500.png" alt="TunisTable — Restaurants et Maisons d'hôtes en Tunisie" />
+      <div class="hero-body">
+        <div class="brand">
+          <img src="./assets/play_icon_512x512.png" alt="Icône TunisTable" />
+          <div>
+            <h1>TunisTable</h1>
+            <p class="subtitle">Comparateur de restaurants &amp; maisons d'hôtes dans toute la Tunisie · v2.2.1</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <a class="btn primary" href="./privacy-policy.html">Politique de confidentialité</a>
+          <a class="btn" href="mailto:sami.mokadmi@gmail.com">Support</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Pourquoi choisir TunisTable ?</h2>
+      <div class="grid">
+        <article class="feature">
+          <span class="dot" style="background: var(--primary);"></span>
+          <h3>Double comparateur</h3>
+          <p>Comparez côte à côte jusqu'à 4 restaurants (TND / pers.) ou 4 maisons d'hôtes (TND / nuit) avec verdict automatique.</p>
+        </article>
+        <article class="feature">
+          <span class="dot" style="background: var(--teal);"></span>
+          <h3>8 régions tunisiennes</h3>
+          <p>62 adresses réelles préchargées hors-ligne (40 tables &amp; 22 dars/maisons d'hôtes) + découverte OpenStreetMap à la demande.</p>
+        </article>
+        <article class="feature">
+          <span class="dot" style="background: var(--gold);"></span>
+          <h3>Notes &amp; occasions</h3>
+          <p>Critères détaillés (Cuisine/Confort, Service/Accueil, Q/Prix, Cadre/Charme) et recommandations par occasion.</p>
+        </article>
+        <article class="feature">
+          <span class="dot" style="background: var(--emerald);"></span>
+          <h3>100 % respectueux de la vie privée</h3>
+          <p>Aucun compte requis, aucune publicité, aucun traceur. Favoris, listes et avis restent uniquement sur votre appareil.</p>
+        </article>
+      </div>
+      <div class="regions">
+        <span class="chip">Grand Tunis</span>
+        <span class="chip">Cap Bon</span>
+        <span class="chip">Bizerte &amp; Nord-Ouest</span>
+        <span class="chip">Sahel</span>
+        <span class="chip">Kairouan &amp; Centre</span>
+        <span class="chip">Sfax &amp; Kerkennah</span>
+        <span class="chip">Djerba &amp; Zarzis</span>
+        <span class="chip">Tozeur &amp; Grand Sud</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Aperçu de l'interface</h2>
+      <div class="shots">
+        <figure>
+          <img src="./assets/screenshot_1_explore.png" alt="Explorer les restaurants de Tunisie" />
+          <figcaption>Explorer &amp; dock comparateur</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/screenshot_2_compare.png" alt="Comparateur côte à côte" />
+          <figcaption>Comparateur &amp; duels rapides</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/screenshot_3_map.png" alt="Carte interactive de toute la Tunisie" />
+          <figcaption>Carte de toute la Tunisie</figcaption>
+        </figure>
+        <figure>
+          <img src="./assets/screenshot_4_guesthouses.png" alt="Maisons d'hôtes en Tunisie" />
+          <figcaption>Mode Maisons d'hôtes</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Support &amp; Suppression des données</h2>
+      <p style="margin: 0; font-size: 14px;">
+        <strong>Application Android :</strong> TunisTable (<code>tn.tunistable.app</code>) · Compatible Android 8.0 à Android 16 (API 36).<br />
+        <strong>Données locales :</strong> Vous pouvez supprimer vos avis, listes et favoris à tout moment depuis l'application, ou effacer le stockage Android / désinstaller l'application.<br />
+        <strong>Contact :</strong> <a href="mailto:sami.mokadmi@gmail.com" style="color: var(--primary); font-weight: 600;">sami.mokadmi@gmail.com</a>
+      </p>
+    </section>
+
+    <footer>
+      <div>© 2026 TunisTable · <a href="./privacy-policy.html">Politique de confidentialité (FR / EN)</a></div>
+    </footer>
+  </main>
+</body>
+</html>

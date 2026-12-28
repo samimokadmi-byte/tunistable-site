@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TunisTable — Politique de confidentialité / Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f4f5f8;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --text: #1c1c1e;
+      --muted: #6e6e73;
+      --accent: #007aff;
+      --accent-soft: #e5f1ff;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --card: #1c1c1e;
+        --border: #2c2c2e;
+        --text: #f2f2f7;
+        --muted: #98989d;
+        --accent: #0a84ff;
+        --accent-soft: #0a2a4a;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+    h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: -0.01em; }
+    h3 { margin: 16px 0 6px; font-size: 15px; }
+    p, li { font-size: 14px; color: var(--text); }
+    .muted { color: var(--muted); font-size: 13px; margin: 0; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+    }
+    ul { padding-left: 20px; margin: 8px 0 0; }
+    li { margin-bottom: 6px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      background: var(--bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <span class="badge">TunisTable · tn.tunistable.app</span>
+      <h1>Politique de confidentialité</h1>
+      <p class="muted">Dernière mise à jour : 28 décembre 2026 · Privacy Policy (English below)</p>
+    </section>
+
+    <section class="card" lang="fr">
+      <h2>Français</h2>
+      <p>
+        <strong>TunisTable</strong> est une application Android de comparaison de restaurants et de maisons d'hôtes en Tunisie.
+        La protection de votre vie privée est au cœur de sa conception : <strong>aucune donnée personnelle n'est collectée, vendue ou partagée</strong> par le développeur.
+      </p>
+
+      <h3>1. Données collectées</h3>
+      <p>
+        L'application ne nécessite <strong>aucun compte utilisateur</strong>, n'intègre <strong>aucun SDK publicitaire</strong>,
+        <strong>aucun traceur analytique</strong> et ne demande pas l'accès à votre position GPS, vos contacts, votre micro ou vos fichiers.
+      </p>
+
+      <h3>2. Stockage local sur votre appareil</h3>
+      <p>
+        Vos favoris, listes personnalisées, avis locaux, filtres et l'éventuelle clé API Google Places que vous saisissez volontairement
+        sont enregistrés <strong>uniquement en local</strong> sur votre appareil (bases Room/SQLite et DataStore).
+        Les préférences DataStore sont exclues des sauvegardes cloud automatiques Android.
+      </p>
+
+      <h3>3. Connexions réseau et services tiers (HTTPS)</h3>
+      <ul>
+        <li><strong>Cartographie OpenStreetMap</strong> (<code>tile.openstreetmap.org</code>) : utilisée uniquement pour afficher les tuiles de la carte de Tunisie dans l'onglet Carte.</li>
+        <li><strong>OpenStreetMap Overpass API</strong> (<code>overpass-api.de</code>) : interrogée à la demande pour découvrir des restaurants ou maisons d'hôtes. Seules les coordonnées géographiques génériques de la région tunisienne choisie sont transmises.</li>
+        <li><strong>Google Places API (New)</strong> (<code>places.googleapis.com</code>) : désactivée par défaut. Elle n'est contactée que si vous configurez votre propre clé API dans les paramètres des sources.</li>
+      </ul>
+
+      <h3>4. Suppression des données</h3>
+      <p>
+        Vous pouvez supprimer vos avis, listes et favoris à tout moment depuis l'application.
+        La désinstallation de TunisTable ou la suppression du stockage de l'application dans les réglages Android efface immédiatement l'intégralité des données locales.
+      </p>
+
+      <h3>5. Contact</h3>
+      <p>
+        Pour toute question relative à la confidentialité :
+        <a href="mailto:sami.mokadmi@gmail.com">sami.mokadmi@gmail.com</a>
+      </p>
+    </section>
+
+    <section class="card" lang="en">
+      <h2>English</h2>
+      <p>
+        <strong>TunisTable</strong> is an Android app for comparing restaurants and guesthouses across Tunisia.
+        Privacy is built into its design: <strong>no personal data is collected, sold, or shared</strong> by the developer.
+      </p>
+
+      <h3>1. Data Collection</h3>
+      <p>
+        The app requires <strong>no user account</strong>, includes <strong>no advertising SDKs</strong>,
+        <strong>no analytics trackers</strong>, and does not request access to your GPS location, contacts, microphone, or personal files.
+      </p>
+
+      <h3>2. On-Device Local Storage</h3>
+      <p>
+        Your favorites, custom lists, local reviews, preferences, and any Google Places API key you voluntarily enter
+        are stored <strong>strictly locally</strong> on your device (Room/SQLite and DataStore).
+        DataStore preferences are excluded from Android automatic cloud backups.
+      </p>
+
+      <h3>3. Network Connections &amp; Third-Party Services (HTTPS)</h3>
+      <ul>
+        <li><strong>OpenStreetMap Tiles</strong> (<code>tile.openstreetmap.org</code>): used solely to render map tiles for Tunisia inside the Map tab.</li>
+        <li><strong>OpenStreetMap Overpass API</strong> (<code>overpass-api.de</code>): queried only on user request to fetch public restaurants or guesthouses. Only generic bounding coordinates for the chosen Tunisian region are sent.</li>
+        <li><strong>Google Places API (New)</strong> (<code>places.googleapis.com</code>): disabled by default and contacted only if you provide your own API key in source settings.</li>
+      </ul>
+
+      <h3>4. Data Deletion</h3>
+      <p>
+        You may delete reviews, lists, and favorites inside the app at any time.
+        Uninstalling TunisTable or clearing app storage in Android settings permanently deletes all local data.
+      </p>
+
+      <h3>5. Contact</h3>
+      <p>
+        For privacy inquiries, contact:
+        <a href="mailto:sami.mokadmi@gmail.com">sami.mokadmi@gmail.com</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
